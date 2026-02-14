@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Gubluh ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#ffd1dc,#ffc0cb);
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.wrap{
+    text-align:center;
+}
+
+/* Heart drawing */
+.heart-box{
+    width:230px;
+    height:200px;
+    margin:0 auto 20px;
+}
+
+.heart-path{
+    fill:none;
+    stroke:#ff2e63;
+    stroke-width:5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+
+    stroke-dasharray:700;
+    stroke-dashoffset:700;
+    animation:draw 3s ease forwards;
+}
+
+@keyframes draw{
+    to{ stroke-dashoffset:0; }
+}
+
+/* Message */
+.msg{
+    max-width:750px;
+    margin:20px auto 0;
+    font-family:'Dancing Script',cursive;
+    font-size:2.1rem;
+    line-height:1.9;
+    color:#6b0f1a;
+    min-height:140px;
+    padding:10px 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Heart drawing from both sides -->
+  <div class="heart-box">
+    <svg viewBox="0 0 200 180" width="230" height="200">
+      <path class="heart-path"
+        d="M100 160
+           L20 80
+           A40 40 0 1 1 100 60
+           A40 40 0 1 1 180 80
+           Z"/>
+    </svg>
+  </div>
+
+  <!-- Typing message -->
+  <div id="msg" class="msg"></div>
+</div>
+
+<script>
+const text = `sorry gubluh ❤️
+
+i am sorry gubluh…
+i know i upset you 😔
+i know i hurt you in many ways 💔
+
+but i will improve those things, i promise 🥺🤞
+
+but please don’t cry alone…
+i can’t see you crying alone when there is no me beside you 😢
+
+my heart aches seeing you cry and hurt 💔
+
+i am sorry… really sorry… ❤️`;
+
+const msgBox = document.getElementById("msg");
+
+/* Start typing after heart finishes drawing */
+setTimeout(startTyping, 3200);
+
+function startTyping(){
+    let i = 0;
+    function type(){
+        if(i < text.length){
+            msgBox.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, 35);
+        }
+    }
+    type();
+}
+</script>
+
+</body>
+</html>
